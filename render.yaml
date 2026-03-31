@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: newdeal-api
+    runtime: node
+    plan: free
+    autoDeploy: true
+    buildCommand: npm install && npm run build:api
+    startCommand: npm run start -w @newdeal/api
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB_NAME
+        value: newdeal
+      - key: INSTAGRAM_PROVIDER
+        value: meta
+      - key: INSTAGRAM_CAPTIONS_ENDPOINT
+        value: https://backend.questad.doitforme.eu/meta/getInstagramCaptions
+      - key: INSTAGRAM_CAPTIONS_SECRET
+        value: liontosvibecoding
+      - key: INSTAGRAM_CAPTIONS_ID
+        value: "17841403931904648"
+      - key: INSTAGRAM_CAPTIONS_LIMIT
+        value: "20"
+      - key: MATCHING_RECENTLY_POSTED_DAYS
+        value: "7"
+      - key: MATCHING_NEEDS_REPOST_DAYS
+        value: "30"
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 7d
+
+  - type: web
+    name: newdeal-web
+    runtime: static
+    plan: free
+    autoDeploy: true
+    buildCommand: npm install && npm run build:web
+    staticPublishPath: apps/web/dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false
