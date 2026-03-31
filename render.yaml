@@ -2,7 +2,7 @@ services:
   - type: web
     name: newdeal-api
     runtime: node
-    plan: free
+    plan: starter
     autoDeploy: true
     buildCommand: npm install && npm run build:api
     startCommand: npm run start -w @newdeal/api
@@ -37,7 +37,7 @@ services:
   - type: web
     name: newdeal-web
     runtime: static
-    plan: free
+    plan: starter
     autoDeploy: true
     buildCommand: npm install && npm run build:web
     staticPublishPath: apps/web/dist
